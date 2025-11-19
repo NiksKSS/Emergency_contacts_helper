@@ -1,0 +1,91 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4>Список служб</h4>
+  <div>
+    {% if current_user.is_authenticated and (current_user.role == 'admin' or current_user.can_edit) %}
+      <a href="{{ url_for('add_contact') }}" class="btn btn-primary">Добавить</a>
+    {% endif %}
+    {# Экспорт/журнал в навбаре, здесь только кнопка "Журнал" для админа #}
+    {% if current_user.role == 'admin' %}
+      <a href="{{ url_for('audit') }}" class="btn btn-outline-info">Журнал</a>
+    {% endif %}
+  </div>
+</div>
+
+<form class="row g-2 mb-3" method="get" action="{{ url_for('index') }}">
+  <div class="col-md-4">
+    <input class="form-control" name="q" placeholder="По названию" value="{{ q }}">
+  </div>
+
+  <div class="col-md-3">
+    <select name="type" class="form-select">
+      <option value="">Все типы</option>
+      <option value="fire" {% if type_filter=='fire' %}selected{% endif %}>Пожарная</option>
+      <option value="medical" {% if type_filter=='medical' %}selected{% endif %}>Скорая</option>
+      <option value="police" {% if type_filter=='police' %}selected{% endif %}>Полиция</option>
+      <option value="mchs" {% if type_filter=='mchs' %}selected{% endif %}>МЧС</option>
+      <option value="other" {% if type_filter=='other' %}selected{% endif %}>Другое</option>
+    </select>
+  </div>
+
+  <div class="col-md-3">
+    <input class="form-control" name="region" list="regions_list" placeholder="Регион" value="{{ region_filter }}">
+    <datalist id="regions_list">
+      {% if regions %}
+        {% for r in regions %}
+          <option value="{{ r }}"></option>
+        {% endfor %}
+      {% endif %}
+    </datalist>
+  </div>
+
+  <div class="col-md-2">
+    <button class="btn btn-primary w-100">Поиск</button>
+  </div>
+</form>
+
+<table class="table table-hover">
+<thead>
+  <tr>
+    <th>Название</th>
+    <th>Тип</th>
+    <th>Регион</th>
+    <th>Телефон</th>
+    <th>Обновлён</th>
+    <th>Статус</th>
+    <th></th>
+  </tr>
+</thead>
+<tbody>
+  {% for c in contacts %}
+  <tr class="{% if c.requires_check() %}table-warning{% endif %}">
+    <td>{{ c.name }}</td>
+    <td>{{ c.type }}</td>
+    <td>{{ c.region }}</td>
+    <td>{{ c.phone }}</td>
+    <td>{{ c.updated_at.strftime('%Y-%m-%d') }}</td>
+    <td>
+      {% if c.archived %}
+        Архив
+      {% elif c.requires_check() %}
+        <strong>Требует проверки</strong>
+      {% else %}
+        Актуально
+      {% endif %}
+    </td>
+    <td>
+      {% if current_user.is_authenticated and (current_user.role == 'admin' or current_user.can_edit) %}
+        <a class="btn btn-sm btn-outline-primary" href="{{ url_for('edit_contact', cid=c.id) }}">Ред.</a>
+      {% endif %}
+      {% if current_user.role == 'admin' %}
+        <form method="post" action="{{ url_for('delete_contact', cid=c.id) }}" style="display:inline" onsubmit="return confirm('В архив?')">
+          <button class="btn btn-sm btn-outline-danger">В архив</button>
+        </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</tbody>
+</table>
+{% endblock %}

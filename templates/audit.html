@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% block content %}
+<h4>Журнал действий</h4>
+<table class="table table-sm">
+<thead><tr><th>Время</th><th>Пользователь</th><th>IP</th><th>Действие</th><th>Детали</th></tr></thead>
+<tbody>
+  {% for l in logs %}
+  <tr>
+    <td>{{ l.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+    <td>{{ l.username }}</td>
+    <td>{{ l.ip }}</td>
+    <td>{{ l.action }}</td>
+    <td>{{ l.details or '' }}</td>
+  </tr>
+  {% endfor %}
+</tbody>
+</table>
+{% endblock %}

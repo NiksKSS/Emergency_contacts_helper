@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ЭКСТРЕННЫЕ • Телефоны</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+
+  <link href="{{ url_for('static', filename='custom.css') }}" rel="stylesheet">
+
+</head>
+<body class="theme-bg">
+
+<nav class="navbar navbar-expand-lg navbar-dark nav-glass py-3">
+  <div class="container-xl">
+    <a class="navbar-brand d-flex align-items-center gap-3" href="{{ url_for('index') }}">
+      <div class="brand-circle shadow-sm"><span class="brand-initials">ЭК</span></div>
+      <div class="brand-text">
+        <div class="brand-title">ЭКСТРЕННЫЕ • Телефоны</div>
+        <div class="brand-sub">Справочник экстренных служб</div>
+      </div>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav ms-4 me-auto align-items-center">
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}"><i class="fa-solid fa-list-check me-1"></i> Службы</a></li>
+        {% if current_user.is_authenticated and current_user.role == 'admin' %}
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('admin_users') }}"><i class="fa-solid fa-users me-1"></i> Пользователи</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('admin_responders') }}"><i class="fa-solid fa-file-lines me-1"></i> Заявки</a></li>
+        {% endif %}
+      </ul>
+
+      <div class="d-flex align-items-center gap-2">
+        <a class="btn btn-sm btn-outline-light btn-pill" href="{{ url_for('export_csv') }}"><i class="fa-solid fa-file-csv me-2"></i>Экспорт CSV</a>
+        <a class="btn btn-sm btn-light btn-pill" href="{{ url_for('export_xlsx') }}"><i class="fa-regular fa-file-excel me-2"></i>Экспорт XLSX</a>
+        <a class="btn btn-sm btn-outline-light btn-pill" href="{{ url_for('export_pdf') }}"><i class="fa-regular fa-file-pdf me-2"></i>Экспорт PDF</a>
+
+        {% if current_user.is_authenticated %}
+          <div class="ms-2 user-chip">
+            <i class="fa-regular fa-circle-user me-2"></i>
+            <span class="user-name">{{ current_user.username }}</span>
+          </div>
+          <a class="btn btn-sm btn-ghost" href="{{ url_for('logout') }}">Выйти</a>
+        {% else %}
+          <a class="btn btn-sm btn-light" href="{{ url_for('login') }}">Войти</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="container-xl py-4">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="toasts">
+      {% for cat, msg in messages %}
+        <div class="toast-item toast-{{ 'danger' if cat=='danger' else cat }}"><i class="fa-solid fa-triangle-exclamation me-2"></i>{{ msg }}</div>
+      {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer mt-auto py-4">
+  <div class="container-xl text-center text-muted small">
+    &copy; {{ current_year if current_year is defined else "" }} — Справочник экстренных служб — учебный проект
+  </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function(){
+    document.querySelectorAll('.form-control, .form-select').forEach(el=>{
+      el.addEventListener('focus', ()=> el.classList.add('control-focus'));
+      el.addEventListener('blur', ()=> el.classList.remove('control-focus'));
+    });
+    
+    const rows = document.querySelectorAll('tbody tr');
+    rows.forEach((r,i)=> setTimeout(()=> r.classList.add('appear'), i*30));
+  });
+</script>
+
+</body>
+</html>

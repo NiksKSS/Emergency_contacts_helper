@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% block content %}
+<h4>{{ action }} запись</h4>
+<form method="post">
+  {{ form.csrf_token }}
+  <div class="mb-3">
+    {{ form.name.label }}{{ form.name(class="form-control", placeholder="Например: Пожарная служба города") }}
+  </div>
+  <div class="mb-3">
+    {{ form.type.label }}{{ form.type(class="form-select") }}
+  </div>
+  <div class="mb-3">
+    {{ form.region.label }}
+    {{ form.region(class="form-control", list="regions_list", placeholder="Начните ввод — появятся подсказки") }}
+    <datalist id="regions_list">
+      {% for r in regions %}
+        <option value="{{ r }}"></option>
+      {% endfor %}
+    </datalist>
+    <div class="form-text">Выберите регион из списка или начните ввод — будут подсказки.</div>
+  </div>
+  <div class="mb-3">
+    {{ form.phone.label }}{{ form.phone(class="form-control", placeholder="+7 495 111-11-11") }}
+    <div class="form-text">Формат: +7 495 111-11-11 или 84951111111</div>
+  </div>
+  <div class="mb-3">
+    {{ form.work_hours.label }}{{ form.work_hours(class="form-control", placeholder="Например: круглосуточно или 09:00–18:00") }}
+    <div class="form-text">Укажите часы работы — можно писать как текст.</div>
+  </div>
+  <div class="mb-3">
+    {{ form.note.label }}{{ form.note(class="form-control", rows=3, placeholder="Доп. информация (адрес, примечания)") }}
+  </div>
+  <div class="mb-3 form-check">{{ form.archived() }} {{ form.archived.label }}</div>
+  <button class="btn btn-success" type="submit">{{ action }}</button>
+  <a href="{{ url_for('index') }}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

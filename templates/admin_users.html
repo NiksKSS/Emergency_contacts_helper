@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+{% block content %}
+<h4>Управление пользователями</h4>
+
+<div class="row">
+  <div class="col-md-6">
+    <h5>Создать пользователя / админа</h5>
+    <form method="post">
+      {{ form.csrf_token }}
+      <div class="mb-2">{{ form.username.label }}{{ form.username(class="form-control") }}</div>
+      <div class="mb-2">{{ form.password.label }}{{ form.password(class="form-control") }}</div>
+      <div class="mb-2">{{ form.password2.label }}{{ form.password2(class="form-control") }}</div>
+      <div class="mb-2">{{ form.role.label }}{{ form.role(class="form-select") }}</div>
+      <div class="mb-2">{{ form.full_name.label }}{{ form.full_name(class="form-control") }}</div>
+      <div class="mb-2">{{ form.position.label }}{{ form.position(class="form-control") }}</div>
+      <div class="mb-2">{{ form.identifier.label }}{{ form.identifier(class="form-control") }}</div>
+      <div class="mb-2">{{ form.comment.label }}{{ form.comment(class="form-control", rows=2) }}</div>
+      <div class="form-check mb-2">{{ form.can_edit() }} {{ form.can_edit.label }}</div>
+      <button class="btn btn-primary">Создать</button>
+    </form>
+  </div>
+
+  <div class="col-md-6">
+    <h5>Список пользователей</h5>
+    <table class="table table-sm">
+      <thead><tr><th>Логин</th><th>ФИО</th><th>Роль</th><th>Редактирование</th><th></th></tr></thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td>{{ u.username }}</td>
+          <td>{{ u.full_name or '' }}</td>
+          <td>{{ u.role }}</td>
+          <td>{% if u.can_edit %}Да{% else %}Нет{% endif %}</td>
+          <td>
+            {% if u.id != current_user.id %}
+            <form method="post" action="{{ url_for('admin_delete_user', uid=u.id) }}" style="display:inline" onsubmit="return confirm('Удалить пользователя?')">
+              <button class="btn btn-sm btn-outline-danger">Удалить</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

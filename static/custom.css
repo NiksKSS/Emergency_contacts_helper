@@ -1,0 +1,108 @@
+
+:root{
+  --blue-1: #0f62fe;
+  --blue-2: #1f75ff;
+  --blue-3: #326fe8;
+  --glass: rgba(255,255,255,0.06);
+  --muted: #6b7280;
+  --bg: #f5f9ff;
+  --card: #ffffff;
+  --accent: linear-gradient(90deg,var(--blue-2),var(--blue-3));
+  --pill-radius: 999px;
+  --radius: 14px;
+}
+
+/* base */
+body, input, select, textarea, button {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #0b2447;
+}
+body.theme-bg {
+  background: linear-gradient(180deg, #f8fbff 0%, #eef6ff 100%);
+  min-height: 100vh;
+}
+
+/* navbar */
+.nav-glass{
+  background: linear-gradient(90deg,#1f75ff,#2b8cff);
+  box-shadow: 0 8px 30px rgba(43,140,255,0.12);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.brand-circle{
+  width:48px;height:48px;border-radius:12px;
+  background: rgba(255,255,255,0.12); display:flex;align-items:center;justify-content:center;
+  color: white; font-weight:700; font-size:18px;
+}
+.brand-initials{ letter-spacing:0.6px; }
+.brand-title{ font-weight:700; color:#fff; font-size:18px; }
+.brand-sub{ color: rgba(255,255,255,0.9); font-size:12px; margin-top:2px; }
+
+/* navbar buttons */
+.btn-pill{ border-radius: 999px; padding: .32rem .9rem; }
+.btn-ghost { background: rgba(255,255,255,0.9); color: var(--blue-2); border-radius:10px; padding:.35rem .8rem; }
+
+/* top toasts */
+.toasts{ display:flex; flex-direction:column; gap:8px; margin-bottom:12px; }
+.toast-item{
+  background: white; border-radius: 10px; padding: .6rem .9rem; box-shadow: 0 6px 18px rgba(19,41,75,0.05);
+}
+.toast-danger{ border-left: 4px solid #ff6b6b; }
+
+/* page heading */
+h4 { font-size: 28px; margin-bottom: 18px; color:#07203a; font-weight:800; }
+
+/* filter area */
+.form-control, .form-select {
+  border-radius: 12px;
+  border: 1px solid rgba(13,47,110,0.06);
+  padding: .9rem 1rem;
+  background: linear-gradient(180deg,#fff,#fbfdff);
+  transition: box-shadow .15s ease, transform .08s ease;
+  box-shadow: 0 4px 14px rgba(16,44,99,0.03);
+}
+.form-control::placeholder{ color: #9fb3ea; font-weight:500; }
+.form-control.control-focus, .form-select.control-focus {
+  box-shadow: 0 8px 30px rgba(43,140,255,0.12);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+/* right actions */
+.div-actions { display:flex; gap:10px; align-items:center; }
+
+/* buttons */
+.btn-primary { background: var(--blue-2); border: none; border-radius: 12px; padding:.65rem 1.05rem; box-shadow: 0 10px 30px rgba(43,140,255,0.12); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(43,140,255,0.18); }
+
+/* table */
+.table { background: transparent; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 30px rgba(19,41,75,0.03); }
+.table thead th { background: #fff; border-bottom: none; color: #07203a; font-weight:700; padding: 18px; }
+.table tbody td { padding: 16px 18px; vertical-align: middle; border-top: 1px solid rgba(15,46,110,0.03); }
+.table-hover tbody tr:hover { background: linear-gradient(90deg, rgba(47,127,255,0.03), rgba(47,127,255,0.01)); transform: translateY(-2px); transition: all .15s ease; }
+
+/* nice statuses */
+.badge-status {
+  display:inline-block; padding:.35rem .6rem; border-radius: 999px; font-weight:600; font-size:.85rem;
+}
+.badge-ok { background: rgba(37,197,132,0.12); color:#0b9a5a; }
+.badge-warn { background: rgba(255,193,7,0.12); color:#b76a00; }
+.badge-arch { background: rgba(108,117,125,0.08); color:#4b5563; }
+
+/* subtle row animation */
+tbody tr { opacity:0; transform: translateY(6px); transition: opacity .25s ease, transform .25s ease; }
+tbody tr.appear { opacity:1; transform:none; }
+
+/* footer */
+.footer{ background: transparent; }
+
+/* small screens adjustments */
+@media (max-width: 991px){
+  .navbar .nav-link{ font-size:14px; }
+  .brand-title{ font-size:16px; }
+  .form-control, .form-select { padding:.65rem .8rem; }
+  .table thead th, .table tbody td { padding:10px; font-size: 14px; }
+}
+
+/* helpers */
+.text-muted-small { color: var(--muted); font-size: .9rem; }
+.user-chip { background: rgba(255,255,255,0.12); padding:.45rem .6rem; border-radius: 999px; color:#fff; display:flex; align-items:center; gap:6px; }

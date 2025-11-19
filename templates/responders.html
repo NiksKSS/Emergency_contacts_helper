@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block content %}
+<h4>Заявки реагирующих</h4>
+<table class="table table-sm">
+<thead><tr><th>Время</th><th>ФИО</th><th>Организация</th><th>Телефон</th><th>Статус</th><th></th></tr></thead>
+<tbody>
+  {% for r in responders %}
+  <tr class="{% if r.status=='pending' %}table-warning{% endif %}">
+    <td>{{ r.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+    <td>{{ r.fullname }}</td>
+    <td>{{ r.organization or '' }}</td>
+    <td>{{ r.phone }}</td>
+    <td>{{ r.status }}</td>
+    <td>
+      {% if r.status=='pending' %}
+      <form method="post" action="{{ url_for('responder_action', rid=r.id) }}" style="display:inline">
+        <input type="hidden" name="action" value="approve">
+        <button class="btn btn-sm btn-success">Подтвердить</button>
+      </form>
+      <form method="post" action="{{ url_for('responder_action', rid=r.id) }}" style="display:inline">
+        <input type="hidden" name="action" value="reject">
+        <button class="btn btn-sm btn-danger">Отклонить</button>
+      </form>
+      {% else %}
+        Обработано
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</tbody>
+</table>
+{% endblock %}
